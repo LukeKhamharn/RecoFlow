@@ -1,0 +1,6 @@
+region = "us-east-1"
+admin_cidr = "203.0.113.10/32" # Replace with your public IPv4 address.
+certificate_arn = "arn:aws:acm:us-east-1:ACCOUNT:certificate/REPLACE"
+auth_secret_arn = "arn:aws:secretsmanager:us-east-1:ACCOUNT:secret:REPLACE"
+image_tag = "v1"
+desired_count = 0 # Set to 2 after publishing images and seeding.

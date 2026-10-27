@@ -1,0 +1,84 @@
+name: recoflow
+x-app: &app
+  build: .
+  environment: &env
+    DATABASE_URL: postgres://reco:reco_local@postgres:5432/reco?sslmode=disable
+    REDIS_ADDR: redis:6379
+    RANKER_ADDR: ranker:50051
+    HTTP_ADDR: 0.0.0.0:8080
+    AUTH_SECRET: ${AUTH_SECRET:-local-demo-secret-change-before-any-public-deploy}
+  depends_on:
+    postgres: {condition: service_healthy}
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: reco
+      POSTGRES_PASSWORD: reco_local
+      POSTGRES_DB: reco
+    ports: ["127.0.0.1:15432:5432"]
+    volumes: ["postgres:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reco -d reco"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+  redis:
+    image: redis:7.4
+    command: ["redis-server", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru", "--save", "", "--appendonly", "no"]
+    ports: ["127.0.0.1:16379:6379"]
+  seed:
+    <<: *app
+    command: ["seed"]
+  ranker:
+    build:
+      context: .
+      dockerfile: ranker/Dockerfile
+    environment:
+      RANK_DELAY_MS: ${RANK_DELAY_MS:-0}
+  api:
+    <<: *app
+    environment:
+      <<: *env
+      BASELINE: ${BASELINE:-false}
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      seed: {condition: service_completed_successfully}
+      ranker: {condition: service_started}
+      redis: {condition: service_started}
+  worker:
+    <<: *app
+    command: ["worker"]
+    depends_on:
+      seed: {condition: service_completed_successfully}
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    profiles: ["monitoring"]
+    volumes: ["./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["127.0.0.1:9090:9090"]
+  grafana:
+    image: grafana/grafana:12.1.0
+    profiles: ["monitoring"]
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: local-demo-only
+    volumes:
+      - ./monitoring/grafana:/etc/grafana/provisioning:ro
+      - ./monitoring/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["127.0.0.1:3000:3000"]
+  load:
+    image: grafana/k6:1.2.3
+    user: "0:0"
+    profiles: ["tools"]
+    environment:
+      BASE_URL: http://api:8080
+      AUTH_SECRET: ${AUTH_SECRET:-local-demo-secret-change-before-any-public-deploy}
+      RATE: ${RATE:-100}
+      DURATION: ${DURATION:-30s}
+      USERS: ${USERS:-100}
+      EVENT_PERCENT: ${EVENT_PERCENT:-0}
+      LABEL: ${LABEL:-optimized}
+    volumes: ["./bench:/scripts:ro", "./reports:/reports"]
+    command: ["run", "/scripts/load.js"]
+volumes:
+  postgres:

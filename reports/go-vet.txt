@@ -1,0 +1,1 @@
+go vet ./...: PASS (exit 0; no diagnostics)

@@ -1,0 +1,108 @@
+[
+  {
+    "image": "library/golang:1.27.3-bookworm",
+    "available": true,
+    "architectures": [
+      "amd64",
+      "unknown",
+      "arm",
+      "unknown",
+      "arm64",
+      "unknown",
+      "386",
+      "unknown",
+      "ppc64le",
+      "unknown"
+    ]
+  },
+  {
+    "image": "library/python:3.12-slim",
+    "available": true,
+    "architectures": [
+      "amd64",
+      "unknown",
+      "arm",
+      "unknown",
+      "arm",
+      "unknown",
+      "arm64",
+      "unknown",
+      "386",
+      "unknown",
+      "ppc64le",
+      "unknown",
+      "riscv64",
+      "unknown",
+      "s390x",
+      "unknown"
+    ]
+  },
+  {
+    "image": "library/postgres:18",
+    "available": true,
+    "architectures": [
+      "amd64",
+      "unknown",
+      "arm",
+      "unknown",
+      "arm",
+      "unknown",
+      "arm64",
+      "unknown",
+      "386",
+      "unknown",
+      "ppc64le",
+      "unknown",
+      "riscv64",
+      "unknown",
+      "s390x",
+      "unknown"
+    ]
+  },
+  {
+    "image": "library/redis:7.4",
+    "available": true,
+    "architectures": [
+      "amd64",
+      "unknown",
+      "arm",
+      "unknown",
+      "arm64",
+      "unknown",
+      "386",
+      "unknown",
+      "ppc64le",
+      "unknown"
+    ]
+  },
+  {
+    "image": "grafana/k6:1.2.3",
+    "available": true,
+    "architectures": [
+      "amd64",
+      "arm64",
+      "unknown",
+      "unknown"
+    ]
+  },
+  {
+    "image": "prom/prometheus:v3.5.0",
+    "available": true,
+    "architectures": [
+      "amd64",
+      "arm64",
+      "arm",
+      "ppc64le",
+      "s390x"
+    ]
+  },
+  {
+    "image": "grafana/grafana:12.1.0",
+    "available": true,
+    "architectures": [
+      "amd64",
+      "arm64",
+      "arm"
+    ]
+  }
+]

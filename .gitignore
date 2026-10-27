@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.DS_Store
+.venv/
+bin/
+__pycache__/
+*.pyc
+.terraform/
+*.tfstate*
+*.tfplan
+terraform.tfvars
+*.auto.tfvars
+*.tfvars.json

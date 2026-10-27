@@ -1,0 +1,10 @@
+{
+  "ranker_unavailable": "passed",
+  "ranker_deadline": "passed",
+  "redis_unavailable": "passed",
+  "durable_worker_backlog": "passed",
+  "event_transaction_integration": "passed with PGlite limitation",
+  "k6_workload": "passed at 20 arrivals/second for 10 seconds per mode; PGlite validation only",
+  "database_unavailable": "passed",
+  "environment": "Linux; Go API, Python gRPC ranker, Redis 7.4.6, PGlite PostgreSQL/WASM over TCP; NOT Docker/native PostgreSQL/AWS"
+}

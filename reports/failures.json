@@ -1,0 +1,6 @@
+{
+  "ranker_unavailable": "PASS: popularity fallback, no personalized result claim",
+  "cache_unavailable": "PASS: uncached response",
+  "worker_restart": "PASS: durable backlog processed after restart",
+  "database_unavailable": "PASS: fails closed without authoritative user profile"
+}

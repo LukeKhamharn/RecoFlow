@@ -1,0 +1,24 @@
+syntax = "proto3";
+package ranking;
+option go_package = "recoflow/api;api";
+service Ranker {
+  rpc Rank(RankRequest) returns (RankResponse);
+}
+message Candidate {
+  int64 id = 1;
+  int32 category = 2;
+  double popularity = 3;
+  double quality = 4;
+  int64 published_unix = 5;
+  double affinity = 6;
+}
+message RankRequest {
+  repeated Candidate candidates = 1;
+  int32 limit = 2;
+  int64 now_unix = 3;
+}
+message RankedItem { int64 id = 1; double score = 2; }
+message RankResponse {
+  repeated RankedItem items = 1;
+  string version = 2;
+}

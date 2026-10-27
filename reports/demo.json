@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "timestamp": "2026-10-27T06:27:34Z",
+  "checks": [
+    "authentication",
+    "input validation",
+    "personalized recommendations",
+    "unique items",
+    "response cache hit",
+    "durable event acceptance",
+    "duplicate recognition",
+    "payload conflict rejection",
+    "worker feature update",
+    "dismissal filtering",
+    "cache revision invalidation"
+  ],
+  "profile_revision": 8,
+  "base_url": "http://127.0.0.1:8080",
+  "event_visibility_seconds": 0.12213366699870676
+}

@@ -1,0 +1,8 @@
+test_finite_bounded_score (test_ranker.RankingTests.test_finite_bounded_score) ... ok
+test_invalid_batch (test_ranker.RankingTests.test_invalid_batch) ... ok
+test_personalization_and_tie_break (test_ranker.RankingTests.test_personalization_and_tie_break) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK

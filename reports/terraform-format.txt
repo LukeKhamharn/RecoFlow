@@ -1,0 +1,2 @@
+terraform fmt -recursive infra: PASS
+terraform fmt -check -recursive infra: PASS

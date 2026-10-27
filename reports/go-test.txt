@@ -1,0 +1,4 @@
+?   	recoflow/api	[no test files]
+?   	recoflow/cmd/recoflow	[no test files]
+ok  	recoflow/internal/db	1.043s
+ok  	recoflow/internal/server	1.026s

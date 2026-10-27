@@ -213,20 +213,6 @@ databases; it does not claim high availability.
 | `monitoring` | Prometheus and provisioned Grafana dashboard |
 | `infra/aws` | ECS/RDS/ElastiCache/ALB/ECR Terraform configuration |
 
-## AWS and completion status
-
-The local implementation and demo/failure verification are complete. AWS is
-optional and has not been deployed. Read [docs/AWS.md](docs/AWS.md) only if you
-choose to create billable cloud resources later.
-See [docs/BENCHMARKS.md](docs/BENCHMARKS.md) for the owner's native PostgreSQL
-Docker results and [reports/VALIDATION.md](reports/VALIDATION.md) for the original
-build-environment checks, which used a PostgreSQL-compatible validation runtime.
-GitHub-hosted CI and AWS provider validation are not claimed as completed.
-
-For a resume, describe only completed stages. Use measured workload-qualified
-results instead of synthetic user counts presented as real adoption. Cloud
-deployment files alone do not justify "deployed on AWS."
-
 ## Boundaries and next improvements
 
 - Demo HMAC tokens use one shared secret and have no revocation/rotation service.
